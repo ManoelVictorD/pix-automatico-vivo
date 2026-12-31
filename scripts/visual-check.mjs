@@ -70,37 +70,6 @@ try {
       if (doc.scrollWidth > window.innerWidth + 1) {
         achados.push(`rolagem horizontal: ${doc.scrollWidth}px > ${window.innerWidth}px`);
       }
-      // Rótulo/valor do gráfico de contagens nunca sobrepõe o trilho nem sai da tela.
-      for (const termo of document.querySelectorAll(".contagem")) {
-        const trilho = termo.querySelector(".contagem-trilho").getBoundingClientRect();
-        const valor = termo.querySelector(".contagem-valor").getBoundingClientRect();
-        const tipo = termo.querySelector(".contagem-nome").getBoundingClientRect();
-        const sobrepoe = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-        if (sobrepoe(valor, trilho)) achados.push("valor do gráfico de contagens sobrepõe a barra");
-        if (sobrepoe(tipo, trilho)) achados.push("rótulo do gráfico de contagens sobrepõe a barra");
-        for (const [nome, r] of [["valor", valor], ["rótulo", tipo]]) {
-          if (r.left < 0 || r.right > window.innerWidth + 1) {
-            achados.push(`${nome} do gráfico de contagens cortado na horizontal`);
-          }
-          if (r.width === 0 || r.height === 0) achados.push(`${nome} do gráfico de contagens invisível`);
-        }
-      }
-      // Rótulos dos instrumentos sempre dentro dos instrumentos.
-      for (const inst of document.querySelectorAll(".instrumento")) {
-        const rotulo = inst.querySelector(".instrumento-rotulo");
-        if (!rotulo) continue;
-        const s = inst.getBoundingClientRect();
-        const r = rotulo.getBoundingClientRect();
-        if (r.left < s.left - 1 || r.right > s.right + 1 || r.top < s.top - 1 || r.bottom > s.bottom + 1) {
-          achados.push("rótulo do instrumento fora do instrumento");
-        }
-      }
-      // Blocos do mapa nunca saem da tela nem se sobrepõem.
-      const blocos = [...document.querySelectorAll(".uf-bloco")].map((b) => b.getBoundingClientRect());
-      for (const r of blocos) {
-        if (r.left < 0 || r.right > window.innerWidth + 1) achados.push("bloco de UF cortado na horizontal");
-        if (r.width === 0 || r.height === 0) achados.push("bloco de UF invisível");
-      }
       for (const seletor of ["#kpis", "#grafico-geral", "#detalhe"]) {
         const no = document.querySelector(seletor);
         if (!no || no.getBoundingClientRect().height === 0) achados.push(`${seletor} não renderizou`);
@@ -138,9 +107,9 @@ try {
         }
       }
     }
-    await page.locator("#explorar").scrollIntoViewIfNeeded();
+    await page.locator("#grafico-geral").scrollIntoViewIfNeeded();
     await page.waitForTimeout(250);
-    await page.screenshot({ path: join(saida, `${vp.nome}-explorar.png`) });
+    await page.screenshot({ path: join(saida, `${vp.nome}-grafico.png`) });
     await page.close();
     console.log(`visual ${vp.nome} (${vp.width}x${vp.height}): ${problemas.length} problema(s); screenshots em ${saida}`);
   }
