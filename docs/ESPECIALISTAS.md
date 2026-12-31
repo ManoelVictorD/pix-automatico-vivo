@@ -248,3 +248,15 @@ pares em vez de apenas afirmar que ela existe. Fonte das práticas:
 baseline A196, com Apple Developer Documentation, NCSC, Google SRE
 Workbook capítulo 5, OWASP WSTG-CONF-06, NIST SP 800-218 prática RV.3,
 LGPD artigo 47 e NIST SP 800-142.
+
+# Especialistas e arsenal aplicado: pix-automatico-vivo
+
+Cadeia referência, decisão e evidência (reforço de 31/12/2026, arsenal é para aplicar). Referências de `referencias-github-arsenal.md` e da fila A108 de 31/12/2026.
+
+| Referência estudada | Decisão que ela sustentou | Evidência no produto |
+|---|---|---|
+| apache/superset (arsenal Dados & BI) | dashboard como exploração com filtros cruzados, não gráfico solto | cinco visões, filtros que cruzam gráficos e tabela, drill-down |
+| d3/d3 (arsenal Visualização) | gramática de visualização sob medida em vez de biblioteca genérica | barras próprias com escala linear/log e distribuição |
+| c3js/c3 (A108, 31/12) | gráfico declarativo legível com alternativa em tabela | tabela ordenável/exportável ao lado de cada gráfico |
+
+Referência pertinente sem aplicação reprova e corrige na mesma passada. N/A só por superfície inexistente, nomeado no log do projeto.
