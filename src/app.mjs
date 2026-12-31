@@ -4,7 +4,7 @@ import { ANCORAS, MESES_RECORTE, CENARIOS_PADRAO, FRESCOR, MARCOS } from "./data
 import { crescimento, totalPixImplicito, filtrarMeses, ordenarMeses, simularCobranca, rankingCenarios, distribuicaoCenarios, formatarNumero, formatarValor, formatarPct, fracaoLog, fracaoBarra, gerarCsvMeses, gerarResumoTexto, estadoFrescor } from "./analytics.mjs";
 import { derivarResumo, parseCsvConsultas } from "./pipeline.mjs";
 import { montarVazio, montarCarregando, montarErro } from "./estados.mjs";
-const $ = (id) => document.getElementById(id);
+/** @param {string} id @returns {any} */ const $ = (id) => document.getElementById(id);
 const estado = { aba: "geral", ano: "todos", natureza: "todos", escala: "log", busca: "", ordenar: "id", direcao: "asc", detalhe: "2026-11" };
 function el(tag, classe, texto) { const n = document.createElement(tag); if (classe) n.className = classe; if (texto != null) n.textContent = texto; return n; }
 function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("visivel"); setTimeout(() => t.classList.remove("visivel"), 3000); }
@@ -107,23 +107,23 @@ function render() {
 }
 function ativarAba(nome) {
   estado.aba = nome;
-  for (const b of document.querySelectorAll("[data-aba]")) b.setAttribute("aria-selected", String(b.dataset.aba === nome));
-  for (const v of document.querySelectorAll("[data-visao]")) v.hidden = v.dataset.visao !== nome;
+  for (const b of document.querySelectorAll("[data-aba]")) b.setAttribute("aria-selected", String(/** @type {any} */ (b).dataset.aba === nome));
+  for (const v of document.querySelectorAll("[data-visao]")) /** @type {any} */ (v).hidden = /** @type {any} */ (v).dataset.visao !== nome;
 }
 function baixar(nome, conteudo, tipo) { const blob = new Blob([conteudo], { type: tipo }); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = nome; a.click(); URL.revokeObjectURL(url); }
 function iniciar() {
   $("kpis").replaceChildren(montarCarregando(document, "Carregando indicadores…"));
-  for (const b of document.querySelectorAll("[data-aba]")) b.addEventListener("click", () => ativarAba(b.dataset.aba));
-  $("filtro-ano").addEventListener("change", (e) => { estado.ano = e.target.value; render(); });
-  $("filtro-natureza").addEventListener("change", (e) => { estado.natureza = e.target.value; render(); });
-  $("filtro-escala").addEventListener("change", (e) => { estado.escala = e.target.value; render(); });
-  $("filtro-busca").addEventListener("input", (e) => { estado.busca = e.target.value; render(); });
+  for (const b of document.querySelectorAll("[data-aba]")) b.addEventListener("click", () => ativarAba(/** @type {any} */ (b).dataset.aba));
+  $("filtro-ano").addEventListener("change", (e) => { estado.ano = /** @type {any} */ (e.target).value; render(); });
+  $("filtro-natureza").addEventListener("change", (e) => { estado.natureza = /** @type {any} */ (e.target).value; render(); });
+  $("filtro-escala").addEventListener("change", (e) => { estado.escala = /** @type {any} */ (e.target).value; render(); });
+  $("filtro-busca").addEventListener("input", (e) => { estado.busca = /** @type {any} */ (e.target).value; render(); });
   for (const id of ["sim-clientes", "sim-ticket", "sim-adesao", "sim-inad", "sim-boleto"]) $(id).addEventListener("input", renderSimulador);
-  for (const b of document.querySelectorAll("[data-ordenar]")) b.addEventListener("click", () => { const campo = b.dataset.ordenar; estado.direcao = estado.ordenar === campo && estado.direcao === "asc" ? "desc" : "asc"; estado.ordenar = campo; renderTabela(); });
+  for (const b of document.querySelectorAll("[data-ordenar]")) b.addEventListener("click", () => { const campo = /** @type {any} */ (b).dataset.ordenar; estado.direcao = estado.ordenar === campo && estado.direcao === "asc" ? "desc" : "asc"; estado.ordenar = campo; renderTabela(); });
   $("exportar-csv").addEventListener("click", () => baixar("pix-automatico-vivo.csv", gerarCsvMeses(ordenarMeses(mesesFiltrados(), estado.ordenar, estado.direcao)), "text/csv"));
   $("copiar-resumo").addEventListener("click", async () => { try { await navigator.clipboard.writeText(gerarResumoTexto(ANCORAS, FRESCOR)); toast("Resumo copiado."); } catch { toast("Não consegui copiar automaticamente."); } });
   $("importar").addEventListener("change", async (e) => {
-    const arquivo = e.target.files?.[0]; if (!arquivo) return;
+    const arquivo = /** @type {any} */ (e.target).files?.[0]; if (!arquivo) return;
     const erro = $("importar-erro");
     if (arquivo.size > 200000) { erro.textContent = "Arquivo grande demais (limite de 200 mil caracteres)."; erro.hidden = false; return; }
     $("importado").replaceChildren(montarCarregando(document, "Carregando consultas importadas…"));
