@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pix Automático Vivo: adoção, participação e simulador de cobrança recorrente</title>
+<meta name="description" content="Dashboard completo do Pix Automático: de 1.671 pagamentos em julho de 2025 a 11,98 milhões em novembro de 2026, cerca de 0,16% do Pix do mês, com filtros, drill-down, simulador de mensalidade, distribuição de cenários e tabela exportável. Fonte e data em cada número.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314101f'/%3E%3Cpath d='M16 5l7 11-7 11-7-11z' fill='%23ff5c8a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="elevacao-a11y.css">
+<meta property="og:title" content="Pix Automático Vivo">
+<meta property="og:description" content="11,98 milhões de pagamentos em novembro de 2026 e só cerca de 0,16% do Pix do mês. Dashboard com adoção, participação e simulador para quem cobra mensalidade.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://manoelvictord.github.io/pix-automatico-vivo/">
+<link rel="canonical" href="https://manoelvictord.github.io/pix-automatico-vivo/">
+<meta name="theme-color" content="#14101f">
+<link rel="manifest" href="manifest.webmanifest">
+<script src="frame-buster.js"></script>
+<script src="observabilidade-ui.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pix Automático Vivo", "url": "https://manoelvictord.github.io/pix-automatico-vivo/", "description": "Dashboard da adoção do Pix Automático com simulador de cobrança recorrente.", "inLanguage": "pt-BR", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="sala">
+<aside class="lateral">
+  <p class="marca-selo">SALA DE COBRANÇA · BI</p>
+  <h1>Pix Automático <span>Vivo</span></h1>
+  <p class="lateral-sub">A adoção explodiu e a participação continua pequena. As duas leituras, juntas, decidem se vale oferecer débito recorrente na sua mensalidade.</p>
+  <nav class="abas" aria-label="Visões do dashboard" role="tablist">
+    <button type="button" role="tab" data-aba="geral" aria-selected="true">Visão geral</button>
+    <button type="button" role="tab" data-aba="adocao" aria-selected="false">Adoção</button>
+    <button type="button" role="tab" data-aba="participacao" aria-selected="false">Participação</button>
+    <button type="button" role="tab" data-aba="simulador" aria-selected="false">Simulador</button>
+    <button type="button" role="tab" data-aba="dados" aria-selected="false">Dados e método</button>
+  </nav>
+  <p class="frescor" id="frescor-aviso" role="status">Recorte coletado em 31/12/2026, revisar até 31/01/2027.</p>
+  <p class="fonte-lateral">Fonte: Banco Central do Brasil, dados abertos do Pix, dezembro de 2026, via nota de mercado de 21/12/2026.</p>
+</aside>
+<main id="conteudo" class="painel">
+  <section class="filtros" aria-label="Filtros que cruzam todas as visões">
+    <label>Ano <select id="filtro-ano"><option value="todos">Todos</option><option value="2025">2025</option><option value="2026">2026</option></select></label>
+    <label>Natureza <select id="filtro-natureza"><option value="todos">Todas</option><option value="ancora">Âncora publicada</option><option value="nao-publicado-no-recorte">Não publicado no recorte</option></select></label>
+    <label>Escala <select id="filtro-escala"><option value="log">Logarítmica</option><option value="linear">Linear</option></select></label>
+    <label>Buscar mês <input id="filtro-busca" type="search" placeholder="ex.: 2026-11"></label>
+    <p id="filtro-erro" class="erro" role="alert" hidden></p>
+  </section>
+  <section id="kpis" class="kpis" aria-label="Indicadores" aria-busy="true"></section>
+  <section data-visao="geral" class="visao">
+    <h2>De 1.671 para 11,98 milhões, e ainda é 0,16%</h2>
+    <p class="narrativa">Em julho de 2025 o Pix Automático fez 1.671 pagamentos. Em novembro de 2026 foram 11,98 milhões. O crescimento entre as âncoras publicadas é de milhares de vezes, mas a participação segue em cerca de 0,16% do Pix do mês: há espaço enorme e, ao mesmo tempo, o hábito ainda não é padrão. Clique numa âncora para o detalhe.</p>
+    <div id="grafico-geral" class="cartao"></div>
+    <div id="detalhe" class="cartao detalhe" aria-live="polite"></div>
+  </section>
+  <section data-visao="adocao" class="visao" hidden>
+    <h2>Adoção mês a mês do recorte</h2>
+    <p class="narrativa">Só as âncoras publicadas têm barra. Mês sem ponto neste recorte aparece como não publicado, nunca como zero nem interpolado. Troque a escala nos filtros para ver o efeito da base pequena.</p>
+    <div id="grafico-adocao" class="cartao"></div>
+    <div id="marcos" class="cartao"></div>
+  </section>
+  <section data-visao="participacao" class="visao" hidden>
+    <h2>Participação no Pix do mês</h2>
+    <p class="narrativa">Cerca de 0,16% em novembro de 2026 implica um Pix total da ordem de bilhões de pagamentos no mês, valor derivado e rotulado como derivado. A leitura para quem cobra: o canal cresce rápido, mas a maioria ainda paga de outro jeito.</p>
+    <div id="grafico-participacao" class="cartao"></div>
+  </section>
+  <section data-visao="simulador" class="visao" hidden>
+    <h2>Simulador de cobrança recorrente</h2>
+    <p class="narrativa">Informe sua base e compare cenários de adesão e inadimplência. A distribuição mostra a dispersão determinística em torno do cenário base: serve para planejar faixa, não é previsão.</p>
+    <form id="form-simulador" class="sim-form">
+      <label>Clientes <input id="sim-clientes" type="number" min="0" max="10000000" value="500"></label>
+      <label>Mensalidade (R$) <input id="sim-ticket" type="number" min="0" max="100000" step="0.01" value="79.90"></label>
+      <label>Adesão ao Pix Automático (%) <input id="sim-adesao" type="number" min="0" max="100" value="25"></label>
+      <label>Inadimplência (%) <input id="sim-inad" type="number" min="0" max="100" value="5"></label>
+      <label>Custo do boleto evitado (R$) <input id="sim-boleto" type="number" min="0" max="1000" step="0.01" value="3.50"></label>
+    </form>
+    <div id="sim-resultado" class="cartao" aria-live="polite"></div>
+    <div id="sim-ranking" class="cartao"></div>
+    <div id="sim-distribuicao" class="cartao"></div>
+  </section>
+  <section data-visao="dados" class="visao" hidden>
+    <h2>Dados, qualidade e método</h2>
+    <div id="qualidade" class="cartao"></div>
+    <div class="acoes-dados">
+      <button type="button" id="exportar-csv" class="botao">Exportar tabela (CSV)</button>
+      <button type="button" id="copiar-resumo" class="botao">Copiar resumo</button>
+      <label class="botao rotulo-arquivo" for="importar">Importar consultas (CSV)</label>
+      <input type="file" id="importar" accept=".csv,text/csv" class="oculto">
+    </div>
+    <p id="importar-erro" class="erro" role="alert" hidden></p>
+    <div id="importado" aria-live="polite"></div>
+    <div class="tabela-rolagem"><table id="tabela-meses">
+      <caption>Meses do recorte, ordenável pelo cabeçalho. Não publicado nunca vira zero.</caption>
+      <thead><tr>
+        <th><button type="button" data-ordenar="id">Mês</button></th>
+        <th><button type="button" data-ordenar="pagamentos">Pagamentos</button></th>
+        <th><button type="button" data-ordenar="participacaoPct">Participação</button></th>
+        <th>Natureza</th><th>Fonte</th>
+      </tr></thead><tbody></tbody>
+    </table></div>
+    <div class="cartao metodo">
+      <h3>Metodologia</h3>
+      <p>Âncoras são os pontos atribuídos aos dados abertos do Banco Central na nota de 21/12/2026. Crescimento, taxa mensal implícita e total do Pix são derivados rotulados, calculados só entre âncoras. O simulador usa apenas os números que você informa. Mapa não se aplica: o recorte não publica quebra geográfica, e inventar região seria pior que declarar a ausência.</p>
+    </div>
+  </section>
+  <footer class="rodape"><p>Pix Automático Vivo · projeto aberto, tudo local · <a href="https://github.com/ManoelVictorD/pix-automatico-vivo">código no GitHub</a> · <a href="https://github.com/ManoelVictorD/pix-automatico-vivo/blob/main/docs/MATRIZ-TESTES.md">matriz de testes</a></p></footer>
+</main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="erro">O dashboard precisa de JavaScript: todo o cálculo é local.</p></noscript>
+<script type="module" src="src/app.mjs"></script>
+</body>
+</html>
