@@ -2,7 +2,7 @@
   "description": "Dashboard BI completo do Pix Automatico: ancoras de adocao com fonte e data, participacao no Pix, filtros cruzados, drill-down, simulador de cobranca recorrente com ranking e distribuicao, tabela ordenavel e exportavel. Estatico, zero dependencia de runtime.",
   "devDependencies": {
     "@stryker-mutator/core": "^10.1.1",
-    "axe-core": "4.10.3",
+    "axe-core": "4.14.1",
     "knip": "6.57.0",
     "pixelmatch": "^8.0.0",
     "playwright-core": "^1.55.0",
