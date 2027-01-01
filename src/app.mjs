@@ -29,14 +29,15 @@ function barras(meses, titulo) {
   for (const m of meses) {
     const li = el("li", "barra-linha");
     const botao = el("button", "barra-botao"); botao.type = "button";
-    botao.setAttribute("aria-label", `${m.rotulo}: ${m.pagamentos == null ? "não publicado neste recorte" : formatarNumero(m.pagamentos) + " pagamentos"}. Abrir detalhe.`);
+    const valorVisivel = m.pagamentos == null ? "não publicado" : formatarNumero(m.pagamentos);
     botao.append(el("span", "barra-rotulo", m.id));
     const trilho = el("span", "barra-trilho");
     const fracao = m.pagamentos == null ? 0 : (estado.escala === "log" ? fracaoLog(m.pagamentos, maximo) : fracaoBarra(m.pagamentos, maximo));
     const preenchimento = el("span", m.pagamentos == null ? "barra-vazia" : "barra-cheia");
     preenchimento.style.width = `${Math.max(fracao * 100, m.pagamentos == null ? 0 : 1)}%`;
     trilho.append(preenchimento); botao.append(trilho);
-    botao.append(el("span", "barra-valor", m.pagamentos == null ? "não publicado" : formatarNumero(m.pagamentos)));
+    botao.append(el("span", "barra-valor", valorVisivel));
+    botao.append(el("span", "so-leitor", `, ${m.rotulo}, ${m.pagamentos == null ? "não publicado neste recorte" : valorVisivel + " pagamentos"}. Abrir detalhe.`));
     botao.addEventListener("click", () => { estado.detalhe = m.id; renderDetalhe(); ativarAba("geral"); });
     li.append(botao); lista.append(li);
   }
@@ -104,6 +105,7 @@ function render() {
   $("grafico-geral").replaceChildren(barras(mesesFiltrados(), "Pagamentos por mês do recorte (clique para detalhe)"));
   $("grafico-adocao").replaceChildren(barras(mesesFiltrados(), `Adoção em escala ${estado.escala === "log" ? "logarítmica" : "linear"}`));
   renderDetalhe(); renderParticipacao(); renderSimulador(); renderTabela(); renderQualidade(); renderMarcos();
+  for (const caixa of document.querySelectorAll("[data-reserva]")) caixa.removeAttribute("data-reserva");
 }
 function ativarAba(nome) {
   estado.aba = nome;

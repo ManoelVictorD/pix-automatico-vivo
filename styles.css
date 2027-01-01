@@ -86,3 +86,41 @@ a { color: var(--azul); }
 }
 @media print { .lateral, .filtros, .acoes-dados, #toast { display: none; } .sala { grid-template-columns: 1fr; } body { background: #fff; color: #000; } }
 }
+
+/* CLS/overflow 2027-01-01: KPIs, grafico e detalhe nascem vazios e o JS
+   preenche; data-reserva guarda a altura final ate a 1a renderizacao
+   (o JS remove o atributo no mesmo quadro em que preenche). Filhos de
+   grade sem minimo automatico para nao estourar 320px. */
+.sala{grid-template-columns:19rem minmax(0,1fr)}
+.sala>*,.painel,.lateral{min-width:0}
+.filtros label{min-width:0}
+.filtros select,.filtros input{max-width:100%;width:100%}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.barra-botao{grid-template-columns:5.5rem minmax(0,1fr) 9rem}
+#kpis[data-reserva]{min-height:13rem}
+#grafico-geral[data-reserva]{min-height:59.7rem}
+#detalhe[data-reserva]{min-height:14rem}
+@media (min-width:100rem){#kpis[data-reserva]{min-height:10.3rem}}
+@media (max-width:75rem) and (min-width:56.01rem){#kpis[data-reserva]{min-height:17.4rem}}
+@media (max-width:56rem){
+  .sala{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .barra-botao{grid-template-columns:4.5rem minmax(0,1fr) 6.5rem}
+  #kpis[data-reserva]{min-height:21.5rem}
+  #grafico-geral[data-reserva]{min-height:75.4rem}
+}
+@media (max-width:30rem){
+  .kpis{grid-template-columns:minmax(0,1fr)}
+  #kpis[data-reserva]{min-height:42.4rem}
+  #grafico-geral[data-reserva]{min-height:77.2rem}
+  #detalhe[data-reserva]{min-height:18.6rem}
+}
+@media (max-width:22rem){
+  #grafico-geral[data-reserva]{min-height:79.1rem}
+  #detalhe[data-reserva]{min-height:22rem}
+}
+
+/* Nome acessivel da barra vem do conteudo (texto visivel + complemento
+   so para leitor de tela), sem aria-label divergente do rotulo visivel. */
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.barra-botao{position:relative}
